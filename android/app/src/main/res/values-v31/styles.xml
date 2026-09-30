@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Android 12+ (API 31) no usa `windowBackground` para la pantalla de
+        arranque: el sistema dibuja la suya con la SplashScreen API, y el color
+        lo toma de `windowSplashScreenBackground`. Sin este archivo, cambiar los
+        drawables no altera nada en un teléfono moderno — se "arregla" el
+        fogonazo sobre el papel y se sigue viendo en pantalla.
+
+        `windowBackground` se mantiene igualmente: cubre el instante entre que
+        el sistema retira su splash y Flutter pinta su primer fotograma.
+    -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/launch_background</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>

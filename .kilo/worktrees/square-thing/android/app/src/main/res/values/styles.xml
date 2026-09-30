@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de la ventana mientras arranca el proceso, con el sistema en claro. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <!--
+            Base oscura aunque el sistema esté en claro: la ventana se rellena
+            con el azul-petróleo de la app y con un padre claro los iconos de la
+            barra de estado saldrían oscuros sobre fondo oscuro.
+        -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!--
+        Tema de la ventana una vez arrancado el proceso: es lo que se ve DETRÁS
+        de la interfaz de Flutter mientras el motor inicializa. Iba en
+        `?android:colorBackground` —blanco— y producía un segundo fogonazo justo
+        después del de la pantalla de arranque.
+    -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>

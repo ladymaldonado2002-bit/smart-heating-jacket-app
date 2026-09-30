@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Fondo de la ventana de arranque y del icono adaptativo.
+
+        Es el mismo azul-petróleo que `AppColors.dark.background` en Dart. Vive
+        duplicado aquí porque Android necesita el color **antes** de que exista
+        un motor de Flutter que pueda leer los tokens: mientras el proceso
+        arranca, lo único que hay es esta ventana.
+
+        Se fija en oscuro también cuando el sistema está en claro, y es
+        deliberado. La app arranca en modo oscuro por defecto
+        (`ThemeProvider._mode = ThemeMode.dark`), así que un fondo claro aquí
+        produciría exactamente el fogonazo que este color existe para evitar:
+        blanco a pantalla completa y después azul-petróleo, a las tres de la
+        mañana, en la mano de un guardia.
+
+        El caso imperfecto que queda —quien cambie la app a tema claro verá un
+        arranque oscuro— se asume: Android no puede leer la preferencia de tema
+        de la app antes de ejecutar Dart, y de las dos asimetrías ésta es la
+        que no hace daño.
+
+        Si cambia `AppColors.dark.background`, hay que cambiarlo aquí.
+    -->
+    <color name="launch_background">#0B1017</color>
+
+    <!-- Fondo del icono adaptativo. Mismo valor, por coherencia de marca. -->
+    <color name="ic_launcher_background">#0B1017</color>
+</resources>

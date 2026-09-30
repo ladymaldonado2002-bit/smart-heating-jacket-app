@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ventana de arranque en Android 5–11.
+
+    Antes usaba `?android:colorBackground`, que resuelve contra el tema del
+    sistema: blanco con el sistema en claro y negro puro en oscuro. Ninguno de
+    los dos es el fondo de la app. Ahora apunta al token.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_background" />
+</layer-list>
