@@ -38,10 +38,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _next() {
     if (_page < _pages - 1) {
-      _controller.nextPage(
-        duration: AppMotion.slow,
-        curve: AppMotion.standard,
-      );
+      _controller.nextPage(duration: AppMotion.slow, curve: AppMotion.standard);
     } else {
       _finish();
     }
@@ -115,7 +112,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     const SizedBox(height: AppSizing.space24),
                     GradientButton(
-                      label: _page == _pages - 1 ? 'ACTIVAR Y EMPEZAR' : 'SIGUIENTE',
+                      label: _page == _pages - 1
+                          ? 'ACTIVAR Y EMPEZAR'
+                          : 'SIGUIENTE',
                       icon: _page == _pages - 1
                           ? Icons.bluetooth_rounded
                           : Icons.arrow_forward_rounded,
@@ -158,27 +157,32 @@ class _OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSizing.space32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          visual,
-          const SizedBox(height: AppSizing.space48),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: context.type.heroTitle,
-          ).animate().fadeIn(delay: 150.ms).slideY(begin: 0.2),
-          const SizedBox(height: AppSizing.space16),
-          Text(
-            body,
-            textAlign: TextAlign.center,
-            style: context.type.bodyLarge.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ).animate().fadeIn(delay: 250.ms).slideY(begin: 0.2),
-        ],
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: AppSizing.space32),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              visual,
+              const SizedBox(height: AppSizing.space48),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: context.type.heroTitle,
+              ).animate().fadeIn(delay: 150.ms).slideY(begin: 0.2),
+              const SizedBox(height: AppSizing.space16),
+              Text(
+                body,
+                textAlign: TextAlign.center,
+                style: context.type.bodyLarge.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ).animate().fadeIn(delay: 250.ms).slideY(begin: 0.2),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -236,8 +240,8 @@ class _HowPage extends StatelessWidget {
     return const _OnboardingPage(
       title: 'Calor entre 30 y 40 ºC',
       body:
-          'Los hilos de cobre calientan la prenda por efecto Joule. El sensor '
-          'mide la temperatura y la app te muestra en qué rango estás.',
+          'Los hilos conductores de calor calientan la prenda por efecto Joule. '
+          'El sensor mide la temperatura y la app te muestra el estado en tiempo real.',
       // El propio medidor de la app hace de ilustración: el usuario ya
       // reconoce el componente cuando llega al Dashboard.
       visual: ThermalGauge(
