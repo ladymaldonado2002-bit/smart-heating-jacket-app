@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="64" height="64" viewBox="0 0 64 64"
+     fill="none" stroke="#000000" stroke-width="2.5"
+     stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cuello, hombros, mangas y cuerpo -->
+  <path d="M25 8h14l5 7 7 4 8 28-9 3-6-19v25H20V31l-6 19-9-3 8-28 7-4z"/>
+  <!-- Solapas y cierre -->
+  <path d="m25 8 7 12 7-12M25 8l-5 7 7 10 5-5 5 5 7-10M32 20v36"/>
+  <!-- Bolsillos y puños -->
+  <path d="m24 37 4 5m12-5-4 5M6 43l9 3m34 0 9-3"/>
+</svg>

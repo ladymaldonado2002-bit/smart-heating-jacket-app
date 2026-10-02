@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_strings.dart';
@@ -213,10 +214,18 @@ class _WelcomePage extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Icon(
-                  Icons.checkroom_rounded,
-                  size: 66,
-                  color: context.colors.onBrand,
+                child: Center(
+                  child: SvgPicture.asset(
+                    'assets/icons/jacket_outline.svg',
+                    width: 66,
+                    height: 66,
+                    fit: BoxFit.contain,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.onBrand,
+                      BlendMode.srcIn,
+                    ),
+                    excludeFromSemantics: true,
+                  ),
                 ),
               )
               .animate()

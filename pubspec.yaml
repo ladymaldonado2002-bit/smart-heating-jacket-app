@@ -62,6 +62,7 @@ dependencies:
   # constante de AppStrings se queda solo como respaldo y como sello de los
   # registros del estudio de campo.
   package_info_plus: ^9.0.1
+  flutter_svg: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -115,6 +116,7 @@ flutter:
     # tipografía del sistema y la app perdería su identidad justo en su
     # escenario principal de uso.
     - assets/google_fonts/
+    - assets/icons/jacket_outline.svg
 
   # To add assets to your application, add an assets section, like this:
   # assets:
